@@ -70,12 +70,41 @@ local function try(what, fn, arg)
   if not ok and not warned[what] then warned[what] = true; DCT.warn("%s: could not recolour: %s", what, tostring(e)) end
 end
 
--- the game builds and repaints UI all the time, so keep checking; only changed colours are written
-DCT.every(250, function()
-  try("style", style)
-  for class, fn in pairs(WIDGETS) do
-    for _, w in ipairs(FindAllOf(class) or {}) do
-      if DCT.valid(w) then try(class, fn, w) end
+-- Searching for widgets and recolouring them all at once stalls the game, so it is done in small slices:
+-- one class is searched at most every 0.5 s, then at most 2 ms of its widgets are recoloured per tick.
+local CLASSES = { "Border", "Image", "TextBlock" }
+local list, at, turn = {}, 1, 0
+local searched, styled = -1, -5
+local passes, seen, busy, search, slice = 0, 0, 0, 0, 0 -- one line in the log per loaded save
+
+local function step()
+  local start = os.clock()
+  if start - styled >= 5 and DCT.valid(DCT.object(STYLE)) then styled = start; try("style", style) end
+  if at > #list then
+    if start - searched < 0.5 then return end
+    if passes == #CLASSES then
+      DCT.log("first pass: %d widgets, %.0f ms recolouring, longest search %.0f ms, longest slice %.0f ms",
+        seen, busy * 1000, search * 1000, slice * 1000)
+      passes = passes + 1
     end
+    searched = start
+    turn = turn % #CLASSES + 1
+    list, at = FindAllOf(CLASSES[turn]) or {}, 1
+    if passes < #CLASSES then
+      passes, seen, search = passes + 1, seen + #list, math.max(search, os.clock() - start)
+    end
+    return -- recolour from the next tick, so a search and a slice never add up
   end
-end)
+  local class = CLASSES[turn]
+  while at <= #list and os.clock() - start < 0.002 do
+    local w = list[at]
+    at = at + 1
+    if DCT.valid(w) then try(class, WIDGETS[class], w) end
+  end
+  local took = os.clock() - start
+  if passes <= #CLASSES then busy, slice = busy + took, math.max(slice, took) end
+end
+
+DCT.on("game_ready", function() list, at, turn, passes, seen, busy, search, slice = {}, 1, 0, 0, 0, 0, 0, 0 end)
+DCT.on("map_loaded", function() list, at, styled = {}, 1, -5 end) -- a load destroys widgets
+DCT.every(50, step)

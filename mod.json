@@ -1,7 +1,7 @@
 {
   "id": "OledUI",
   "name": "OLED Black UI",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": "SPOONFAM",
   "description": "Makes the game's UI black and white with pure black backgrounds.",
   "min_modkit": "0.8.3",
