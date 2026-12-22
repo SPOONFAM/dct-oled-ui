@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="OLED Black UI: the game's navy and blue menus become black, white and grey">
+  <rect width="960" height="360" rx="16" fill="#000"/>
+  <rect x="0.5" y="0.5" width="959" height="359" rx="16" fill="none" stroke="#333"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#fff">
+    <text x="480" y="66" font-size="38" font-weight="700">OLED Black UI</text>
+    <text x="480" y="96" font-size="17" fill="#aaa">A black and white theme for DataCenter Tycoon</text>
+
+    <text x="244" y="140" font-size="15" fill="#888">Before</text>
+    <rect x="64" y="154" width="360" height="150" rx="12" fill="#0b1730" stroke="#2e5c9a"/>
+    <rect x="84" y="174" width="320" height="50" rx="8" fill="#0a84ff" stroke="#40beff"/>
+    <text x="244" y="206" font-size="19" font-weight="600">Continue</text>
+    <rect x="84" y="236" width="320" height="48" rx="8" fill="#10213f" stroke="#2e5c9a"/>
+    <text x="244" y="267" font-size="19" font-weight="600">New game</text>
+
+    <path d="M456 229h44m-14-14 14 14-14 14" fill="none" stroke="#fff" stroke-width="4"/>
+
+    <text x="716" y="140" font-size="15" fill="#888">After</text>
+    <rect x="536" y="154" width="360" height="150" rx="12" fill="#000" stroke="#5a5a5a"/>
+    <rect x="556" y="174" width="320" height="50" rx="8" fill="#808080" stroke="#bbb"/>
+    <text x="716" y="206" font-size="19" font-weight="600">Continue</text>
+    <rect x="556" y="236" width="320" height="48" rx="8" fill="#000" stroke="#5a5a5a"/>
+    <text x="716" y="267" font-size="19" font-weight="600">New game</text>
+
+    <text x="480" y="340" font-size="14" fill="#888">Unofficial fan mod. Illustration, not a screenshot.</text>
+  </g>
+</svg>
